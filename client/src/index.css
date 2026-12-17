@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== THEME SYSTEM ==================== */
+/* CSS custom properties that change with .dark class on <html> */
+
+@layer base {
+  :root {
+    /* Light mode (default when no .dark class) */
+    --color-bg-app: #f0f1f5;
+    --color-bg-surface: #ffffff;
+    --color-bg-surface-dark: #f5f5f7;
+    --color-bg-surface-hover: #eaeaef;
+    --color-bg-muted: rgba(0, 0, 0, 0.05);
+    --color-bg-muted-hover: rgba(0, 0, 0, 0.08);
+    --color-border: rgba(0, 0, 0, 0.1);
+    --color-border-subtle: rgba(0, 0, 0, 0.06);
+    --color-text-primary: #111118;
+    --color-text-secondary: #4b5563;
+    --color-text-muted: #9ca3af;
+    --color-text-faint: #c5c5c5;
+    --color-scrollbar-track: #e5e5e5;
+    --color-scrollbar-thumb: #b0b0b0;
+    --color-scrollbar-thumb-hover: #888;
+  }
+
+  .dark {
+    --color-bg-app: #0a0a0f;
+    --color-bg-surface: #111118;
+    --color-bg-surface-dark: #0a0a0f;
+    --color-bg-surface-hover: #22222e;
+    --color-bg-muted: rgba(255, 255, 255, 0.05);
+    --color-bg-muted-hover: rgba(255, 255, 255, 0.1);
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-border-subtle: rgba(255, 255, 255, 0.05);
+    --color-text-primary: #e5e7eb;
+    --color-text-secondary: #9ca3af;
+    --color-text-muted: #6b7280;
+    --color-text-faint: #4b5563;
+    --color-scrollbar-track: #111118;
+    --color-scrollbar-thumb: #333;
+    --color-scrollbar-thumb-hover: #555;
+  }
+}
+
+/* Apply theme colors to body */
+body {
+  background-color: var(--color-bg-app);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+}
+
+/* Grid overlay for tech feel */
+.grid-overlay {
+  background-image:
+    linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glow effects */
+.glow-blue { text-shadow: 0 0 8px rgba(59, 130, 246, 0.6); }
+.glow-orange { text-shadow: 0 0 8px rgba(249, 115, 22, 0.6); }
+.glow-emerald { text-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+.glow-gold { text-shadow: 0 0 8px rgba(234, 179, 8, 0.6); }
+.glow-red { text-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
+
+/* Keyword highlight */
+mark.keyword-highlight {
+  background-color: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.dark mark.keyword-highlight {
+  background-color: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+html:not(.dark) mark.keyword-highlight {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+/* ==================== THEME UTILITY CLASSES ==================== */
+/* These are consumed by all components via className */
+
+.themed-bg { background-color: var(--color-bg-surface); }
+.themed-bg-app { background-color: var(--color-bg-app); }
+.themed-bg-dark { background-color: var(--color-bg-surface-dark); }
+.themed-bg-muted { background-color: var(--color-bg-muted); }
+.themed-bg-muted-hover:hover { background-color: var(--color-bg-muted-hover); }
+.themed-border { border-color: var(--color-border); }
+.themed-border-subtle { border-color: var(--color-border-subtle); }
+.themed-text { color: var(--color-text-primary); }
+.themed-text-secondary { color: var(--color-text-secondary); }
+.themed-text-muted { color: var(--color-text-muted); }
+.themed-text-faint { color: var(--color-text-faint); }
+
+/* ==================== MOBILE SUPPORT ==================== */
+
+/* Dynamic viewport height — accounts for mobile browser chrome */
+.h-dvh {
+  height: 100vh; /* fallback */
+  height: 100dvh;
+}
+
+/* Hide scrollbar on tab strips */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area padding for notched phones */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Prevent text size adjust on orientation change (iOS) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Improve touch targets */
+.touch-manipulation {
+  touch-action: manipulation;
+}
